@@ -242,6 +242,16 @@ const DocumentHeader = memo(PureDocumentHeader, (prevProps, nextProps) => {
   return true;
 });
 
+/**
+ * Renders the document body by kind. Each ArtifactKind uses a dedicated editor:
+ *
+ * | kind   | Editor             | Tech / Role |
+ * |--------|--------------------|-------------|
+ * | text   | Editor (text)      | ProseMirror — rich text / markdown |
+ * | code   | CodeEditor         | CodeMirror 6 + Python — code with syntax highlight |
+ * | sheet  | SpreadsheetEditor  | react-data-grid + PapaParse CSV — tabular data |
+ * | image  | ImageEditor        | Base64 image display + streaming state (no edit) |
+ */
 const DocumentContent = ({ document }: { document: Document }) => {
   const { artifact } = useArtifact();
 
